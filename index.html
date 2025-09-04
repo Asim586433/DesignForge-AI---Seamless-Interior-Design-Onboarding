@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DesignForge AI | Seamless Interior Design Onboarding</title>
+    <title>DesignForge AI | Interior Design Onboarding</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -15,27 +15,43 @@
             --dark: #212529;
             --success: #28a745;
         }
+        
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             color: #333;
             background-color: #fafafa;
+            overflow-x: hidden;
         }
+        
         .navbar {
             background-color: white;
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
+        
+        .page-section {
+            display: none;
+            min-height: 80vh;
+            padding: 2rem 0;
+        }
+        
+        .active-section {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
         .hero-section {
             background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
             padding: 7rem 0;
-            margin-top: 76px;
             text-align: center;
         }
+        
         .section-title {
             position: relative;
             padding-bottom: 15px;
             margin-bottom: 30px;
             text-align: center;
         }
+        
         .section-title:after {
             content: '';
             position: absolute;
@@ -46,6 +62,7 @@
             height: 3px;
             background: var(--accent);
         }
+        
         .step-card {
             background: white;
             border-radius: 10px;
@@ -55,10 +72,12 @@
             padding: 25px;
             margin-bottom: 20px;
         }
+        
         .step-card:hover {
             transform: translateY(-5px);
             box-shadow: 0 15px 30px rgba(0,0,0,0.12);
         }
+        
         .step-number {
             width: 50px;
             height: 50px;
@@ -72,29 +91,35 @@
             font-size: 1.5rem;
             margin: 0 auto 20px;
         }
+        
         .feature-icon {
             font-size: 2.5rem;
             color: var(--primary);
             margin-bottom: 1rem;
         }
+        
         .btn-primary {
             background-color: var(--primary);
             border-color: var(--primary);
         }
+        
         .btn-primary:hover {
             background-color: var(--primary-dark);
             border-color: var(--primary-dark);
         }
+        
         .btn-accent {
             background-color: var(--accent);
             border-color: var(--accent);
             color: white;
         }
+        
         .btn-accent:hover {
             background-color: #d35400;
             border-color: #d35400;
             color: white;
         }
+        
         .pricing-card {
             border: 1px solid #eee;
             border-radius: 10px;
@@ -103,14 +128,17 @@
             transition: all 0.3s;
             margin-bottom: 20px;
         }
+        
         .pricing-card:hover {
             box-shadow: 0 10px 25px rgba(0,0,0,0.1);
             transform: translateY(-5px);
         }
+        
         .pricing-card.featured {
             border: 2px solid var(--accent);
             position: relative;
         }
+        
         .pricing-card.featured:before {
             content: 'MOST POPULAR';
             position: absolute;
@@ -124,27 +152,32 @@
             font-size: 0.8rem;
             font-weight: bold;
         }
+        
         .price {
             font-size: 2.5rem;
             font-weight: bold;
             color: var(--primary);
         }
+        
         .scope-builder {
             background: white;
             padding: 30px;
             border-radius: 10px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.08);
         }
+        
         .form-check-input:checked {
             background-color: var(--primary);
             border-color: var(--primary);
         }
+        
         .total-box {
             background: var(--light);
             padding: 20px;
             border-radius: 10px;
             border-left: 4px solid var(--accent);
         }
+        
         .ai-badge {
             background: linear-gradient(45deg, #4a6fa5, #e67e22);
             color: white;
@@ -155,10 +188,129 @@
             display: inline-block;
             margin-left: 10px;
         }
+        
         footer {
             background: var(--dark);
             color: white;
             padding: 40px 0 20px;
+        }
+        
+        .client-portal {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .portal-nav {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            border-radius: 4px;
+        }
+        
+        .project-status {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            background: var(--light);
+        }
+        
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .status-planning {
+            background: #ffeeba;
+            color: #856404;
+        }
+        
+        .status-design {
+            background: #b8daff;
+            color: #004085;
+        }
+        
+        .status-review {
+            background: #c3e6cb;
+            color: #155724;
+        }
+        
+        .status-complete {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .design-card {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .design-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .design-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .design-actions {
+            padding: 15px;
+            background: var(--light);
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .spinner-border {
+            width: 3rem;
+            height: 3rem;
+            color: var(--primary);
+        }
+        
+        .ai-response {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .presentation-preview {
+            border: 2px solid #eee;
+            border-radius: 8px;
+            padding: 20px;
+            background: white;
+        }
+        
+        .page-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
         }
     </style>
 </head>
@@ -166,39 +318,80 @@
     <!-- Navigation -->
     <nav class="navbar navbar-expand-lg navbar-light fixed-top">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="#"><i class="fas fa-palette me-2"></i>DesignForge AI</a>
+            <a class="navbar-brand fw-bold" href="#" onclick="showSection('home')"><i class="fas fa-palette me-2"></i>DesignForge AI</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="#process">Process</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#scope-builder">Pricing</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
-                    <li class="nav-item"><a class="btn btn-accent ms-2" href="#onboarding">Start Your Project</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('home')">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('process')">Process</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('onboarding')">Get Started</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('portal')">Client Portal</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="hero-section">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <h1 class="display-4 fw-bold mb-4">Transform Your Space with AI-Powered Design</h1>
-                    <p class="lead mb-4">Our seamless onboarding process combines artificial intelligence with expert interior design to create your dream space, hassle-free.</p>
-                    <a href="#onboarding" class="btn btn-primary btn-lg me-2">Start Your Project</a>
-                    <a href="#process" class="btn btn-outline-dark btn-lg">How It Works</a>
+    <!-- Home Section -->
+    <section id="home" class="page-section active-section">
+        <div class="hero-section">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <h1 class="display-4 fw-bold mb-4">Transform Your Space with AI-Powered Design</h1>
+                        <p class="lead mb-4">Our seamless onboarding process combines artificial intelligence with expert interior design to create your dream space, hassle-free.</p>
+                        <button class="btn btn-primary btn-lg me-2" onclick="showSection('onboarding')">Start Your Project</button>
+                        <button class="btn btn-outline-dark btn-lg" onclick="showSection('process')">How It Works</button>
+                    </div>
                 </div>
+            </div>
+        </div>
+
+        <div class="container py-5">
+            <h2 class="text-center section-title">Why Choose Our AI-Driven Process?</h2>
+            
+            <div class="row mt-5">
+                <div class="col-md-4 mb-4">
+                    <div class="text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h4>AI-Powered Efficiency</h4>
+                        <p>Our AI analyzes your style preferences and creates personalized proposals in minutes, not days.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <h4>Transparent Pricing</h4>
+                        <p>No hidden fees. See exactly what you're paying for with our interactive scope builder.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <h4>Seamless Collaboration</h4>
+                        <p>Work with our designers through an intuitive client portal that keeps everything organized.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <button class="btn btn-accent btn-lg" onclick="showSection('onboarding')">Begin Your Design Journey</button>
             </div>
         </div>
     </section>
 
     <!-- Process Section -->
-    <section id="process" class="py-5">
-        <div class="container">
+    <section id="process" class="page-section">
+        <div class="container py-5">
             <h2 class="text-center section-title">The Seamless Onboarding Process</h2>
             <p class="text-center lead mb-5">Our AI-driven workflow makes starting your design project simple and efficient</p>
             
@@ -251,91 +444,378 @@
                     </div>
                 </div>
             </div>
+            
+            <div class="text-center mt-5">
+                <button class="btn btn-primary btn-lg" onclick="showSection('onboarding')">Start Your Project Now</button>
+            </div>
         </div>
     </section>
 
-    <!-- Scope Builder Section -->
-    <section id="scope-builder" class="py-5 bg-light">
-        <div class="container">
-            <h2 class="text-center section-title">Interactive Scope & Pricing Builder</h2>
-            <p class="text-center lead mb-5">Select your desired services and see real-time pricing</p>
-            
+    <!-- Onboarding Section -->
+    <section id="onboarding" class="page-section">
+        <div class="container py-5">
             <div class="row justify-content-center">
                 <div class="col-lg-10">
-                    <div class="scope-builder">
-                        <div class="row">
-                            <div class="col-md-7">
-                                <div class="mb-4">
-                                    <h4>Select Your Services</h4>
-                                    <p class="text-muted">Choose the services that match your project needs</p>
+                    <div class="text-center mb-5">
+                        <h2 class="section-title">Begin Your Design Journey</h2>
+                        <p class="lead">Complete these steps to start working with our AI-powered design team</p>
+                    </div>
+                    
+                    <!-- Progress Bar -->
+                    <div class="mb-5">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Step <span id="current-step">1</span> of 3</span>
+                            <span id="progress-percent">33%</span>
+                        </div>
+                        <div class="progress">
+                            <div id="onboarding-progress" class="progress-bar" role="progressbar" style="width: 33%" aria-valuenow="33" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 1: Questionnaire -->
+                    <div id="step-questionnaire" class="onboarding-step">
+                        <div class="card shadow">
+                            <div class="card-body p-5">
+                                <h3 class="text-center mb-4">Tell Us About Your Project</h3>
+                                <p class="text-center text-muted mb-4">Complete this brief questionnaire to help us understand your design needs</p>
+                                
+                                <form id="onboarding-form">
+                                    <div class="mb-4">
+                                        <label for="projectType" class="form-label">Project Type *</label>
+                                        <select class="form-select" id="projectType" required>
+                                            <option value="">Select one</option>
+                                            <option value="residential">Residential</option>
+                                            <option value="commercial">Commercial</option>
+                                            <option value="hospitality">Hospitality</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label for="roomType" class="form-label">Room Type(s) *</label>
+                                        <select class="form-select" id="roomType" required>
+                                            <option value="">Select one or multiple</option>
+                                            <option value="living">Living Room</option>
+                                            <option value="bedroom">Bedroom</option>
+                                            <option value="kitchen">Kitchen</option>
+                                            <option value="bathroom">Bathroom</option>
+                                            <option value="office">Home Office</option>
+                                            <option value="outdoor">Outdoor Space</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label for="budget" class="form-label">Project Budget (excluding furniture) *</label>
+                                        <select class="form-select" id="budget" required>
+                                            <option value="">Select range</option>
+                                            <option value="1000">Under $1,000</option>
+                                            <option value="3000">$1,000 - $3,000</option>
+                                            <option value="5000">$3,000 - $5,000</option>
+                                            <option value="10000">$5,000 - $10,000</option>
+                                            <option value="10000+">$10,000+</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label for="style" class="form-label">Preferred Style *</label>
+                                        <select class="form-select" id="style" required>
+                                            <option value="">Select one or multiple</option>
+                                            <option value="modern">Modern</option>
+                                            <option value="minimalist">Minimalist</option>
+                                            <option value="scandinavian">Scandinavian</option>
+                                            <option value="industrial">Industrial</option>
+                                            <option value="bohemian">Bohemian</option>
+                                            <option value="coastal">Coastal</option>
+                                            <option value="traditional">Traditional</option>
+                                            <option value="transitional">Transitional</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label for="timeline" class="form-label">Desired Timeline *</label>
+                                        <select class="form-select" id="timeline" required>
+                                            <option value="">Select one</option>
+                                            <option value="urgent">ASAP (1-2 weeks)</option>
+                                            <option value="quick">Quick (2-4 weeks)</option>
+                                            <option value="standard">Standard (1-2 months)</option>
+                                            <option value="flexible">Flexible (3+ months)</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label for="inspiration" class="form-label">Pinterest Board URL or Inspiration Images</label>
+                                        <input type="url" class="form-control" id="inspiration" placeholder="https://pinterest.com/yourboard">
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label for="message" class="form-label">Additional Details</label>
+                                        <textarea class="form-control" id="message" rows="4" placeholder="Tell us about your vision, needs, and any specific requirements..."></textarea>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label class="form-label">How did you hear about us?</label>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="source" id="sourcePinterest" value="pinterest">
+                                            <label class="form-check-label" for="sourcePinterest">Pinterest</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="source" id="sourceInstagram" value="instagram">
+                                            <label class="form-check-label" for="sourceInstagram">Instagram</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="source" id="sourceFacebook" value="facebook">
+                                            <label class="form-check-label" for="sourceFacebook">Facebook</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="source" id="sourceFriend" value="friend">
+                                            <label class="form-check-label" for="sourceFriend">Friend Referral</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="source" id="sourceOther" value="other">
+                                            <label class="form-check-label" for="sourceOther">Other</label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="d-grid">
+                                        <button type="button" class="btn btn-accent btn-lg" onclick="processQuestionnaire()">Submit & Generate Your Proposal</button>
+                                    </div>
+                                    <p class="text-center text-muted mt-3">After submission, our AI will analyze your inputs and create a personalized proposal</p>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2: AI Processing -->
+                    <div id="step-processing" class="onboarding-step" style="display: none;">
+                        <div class="card shadow">
+                            <div class="card-body p-5 text-center">
+                                <h3 class="text-center mb-4">AI is Generating Your Proposal</h3>
+                                <p class="text-center text-muted mb-4">Our artificial intelligence is analyzing your responses and creating a personalized design proposal</p>
+                                
+                                <div class="loading-spinner" id="loading-spinner">
+                                    <div class="spinner-border" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                    <p class="mt-3">Processing your design preferences...</p>
                                 </div>
                                 
-                                <div class="form-check form-switch mb-4 border-bottom pb-3">
-                                    <input class="form-check-input service-checkbox" type="checkbox" id="service1" checked data-price="199">
-                                    <label class="form-check-label fw-bold" for="service1">3D Design Rendering</label>
-                                    <p class="text-muted small mb-0">Photorealistic 3D visuals of your space</p>
-                                    <div class="price-tag ms-auto">$199</div>
-                                </div>
-                                
-                                <div class="form-check form-switch mb-4 border-bottom pb-3">
-                                    <input class="form-check-input service-checkbox" type="checkbox" id="service2" checked data-price="299">
-                                    <label class="form-check-label fw-bold" for="service2">Furniture Sourcing</label>
-                                    <p class="text-muted small mb-0">We find and recommend perfect pieces for your space</p>
-                                    <div class="price-tag ms-auto">$299</div>
-                                </div>
-                                
-                                <div class="form-check form-switch mb-4 border-bottom pb-3">
-                                    <input class="form-check-input service-checkbox" type="checkbox" id="service3" data-price="149">
-                                    <label class="form-check-label fw-bold" for="service3">Wellness Design Upgrade</label>
-                                    <p class="text-muted small mb-0">Incorporate biophilic and wellness principles</p>
-                                    <div class="price-tag ms-auto">$149</div>
-                                </div>
-                                
-                                <div class="form-check form-switch mb-4 border-bottom pb-3">
-                                    <input class="form-check-input service-checkbox" type="checkbox" id="service4" data-price="249">
-                                    <label class="form-check-label fw-bold" for="service4">Project Management</label>
-                                    <p class="text-muted small mb-0">We oversee the implementation from start to finish</p>
-                                    <div class="price-tag ms-auto">$249</div>
-                                </div>
-                                
-                                <div class="form-check form-switch mb-4">
-                                    <input class="form-check-input service-checkbox" type="checkbox" id="service5" data-price="99">
-                                    <label class="form-check-label fw-bold" for="service5">Shopping List</label>
-                                    <p class="text-muted small mb-0">Curated list with direct purchase links</p>
-                                    <div class="price-tag ms-auto">$99</div>
+                                <div class="ai-response" id="ai-response">
+                                    <h4><i class="fas fa-robot me-2"></i>AI Analysis Complete</h4>
+                                    <p>Based on your inputs, we've identified your style as: <strong id="detected-style">Modern Minimalist</strong></p>
+                                    <div class="row mt-4">
+                                        <div class="col-md-6">
+                                            <h5>Color Palette</h5>
+                                            <div class="color-palette d-flex mt-3">
+                                                <div class="color-swatch me-2" style="background-color: #2c3e50; width: 40px; height: 40px; border-radius: 4px;"></div>
+                                                <div class="color-swatch me-2" style="background-color: #ecf0f1; width: 40px; height: 40px; border-radius: 4px;"></div>
+                                                <div class="color-swatch me-2" style="background-color: #e67e22; width: 40px; height: 40px; border-radius: 4px;"></div>
+                                                <div class="color-swatch me-2" style="background-color: #3498db; width: 40px; height: 40px; border-radius: 4px;"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <h5>Key Elements</h5>
+                                            <ul class="mt-3">
+                                                <li>Clean lines and minimal ornamentation</li>
+                                                <li>Neutral base with accent colors</li>
+                                                <li>Functional furniture with sleek designs</li>
+                                                <li>Ample natural light</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="presentation-preview mt-4">
+                                        <h5 class="text-center">Your Proposal Presentation is Ready</h5>
+                                        <p class="text-center">We've created a customized Canva presentation with style recommendations, mood boards, and preliminary concepts.</p>
+                                        <div class="text-center mt-3">
+                                            <button class="btn btn-outline-primary me-2"><i class="fas fa-eye me-1"></i> Preview</button>
+                                            <button class="btn btn-primary"><i class="fas fa-download me-1"></i> Download PDF</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="text-center mt-4">
+                                        <button class="btn btn-accent btn-lg" onclick="showPricingBuilder()">Continue to Pricing & Packages</button>
+                                    </div>
                                 </div>
                             </div>
-                            
-                            <div class="col-md-5">
-                                <div class="sticky-top" style="top: 20px;">
-                                    <div class="total-box">
-                                        <h4 class="mb-3">Your Project Summary</h4>
-                                        <div id="service-list" class="mb-3">
-                                            <div class="d-flex justify-content-between mb-2">
-                                                <span>3D Design Rendering</span>
-                                                <span>$199</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3: Pricing Builder -->
+                    <div id="step-pricing" class="onboarding-step" style="display: none;">
+                        <div class="card shadow">
+                            <div class="card-body">
+                                <h3 class="text-center mb-4">Select Your Services</h3>
+                                <p class="text-center text-muted mb-4">Choose the services that match your project needs</p>
+                                
+                                <div class="scope-builder">
+                                    <div class="row">
+                                        <div class="col-md-7">
+                                            <div class="form-check form-switch mb-4 border-bottom pb-3">
+                                                <input class="form-check-input service-checkbox" type="checkbox" id="service1" checked data-price="199">
+                                                <label class="form-check-label fw-bold" for="service1">3D Design Rendering</label>
+                                                <p class="text-muted small mb-0">Photorealistic 3D visuals of your space</p>
+                                                <div class="price-tag ms-auto">$199</div>
                                             </div>
-                                            <div class="d-flex justify-content-between mb-2">
-                                                <span>Furniture Sourcing</span>
-                                                <span>$299</span>
+                                            
+                                            <div class="form-check form-switch mb-4 border-bottom pb-3">
+                                                <input class="form-check-input service-checkbox" type="checkbox" id="service2" checked data-price="299">
+                                                <label class="form-check-label fw-bold" for="service2">Furniture Sourcing</label>
+                                                <p class="text-muted small mb-0">We find and recommend perfect pieces for your space</p>
+                                                <div class="price-tag ms-auto">$299</div>
                                             </div>
+                                            
+                                            <div class="form-check form-switch mb-4 border-bottom pb-3">
+                                                <input class="form-check-input service-checkbox" type="checkbox" id="service3" data-price="149">
+                                                <label class="form-check-label fw-bold" for="service3">Wellness Design Upgrade</label>
+                                                <p class="text-muted small mb-0">Incorporate biophilic and wellness principles</p>
+                                                <div class="price-tag ms-auto">$149</div>
+                                            </div>
+                                            
+                                            <div class="form-check form-switch mb-4 border-bottom pb-3">
+                                                <input class="form-check-input service-checkbox" type="checkbox" id="service4" data-price="249">
+                                                <label class="form-check-label fw-bold" for="service4">Project Management</label>
+                                                <p class="text-muted small mb-0">We oversee the implementation from start to finish</p>
+                                                <div class="price-tag ms-auto">$249</div>
+                                            </div>
+                                            
+                                            <div class="form-check form-switch mb-4">
+                                                <input class="form-check-input service-checkbox" type="checkbox" id="service5" data-price="99">
+                                                <label class="form-check-label fw-bold" for="service5">Shopping List</label>
+                                                <p class="text-muted small mb-0">Curated list with direct purchase links</p>
+                                                <div class="price-tag ms-auto">$99</div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="col-md-5">
+                                            <div class="sticky-top" style="top: 20px;">
+                                                <div class="total-box">
+                                                    <h4 class="mb-3">Your Project Summary</h4>
+                                                    <div id="service-list" class="mb-3">
+                                                        <div class="d-flex justify-content-between mb-2">
+                                                            <span>3D Design Rendering</span>
+                                                            <span>$199</span>
+                                                        </div>
+                                                        <div class="d-flex justify-content-between mb-2">
+                                                            <span>Furniture Sourcing</span>
+                                                            <span>$299</span>
+                                                        </div>
+                                                    </div>
+                                                    <hr>
+                                                    <div class="d-flex justify-content-between mb-2">
+                                                        <strong>Subtotal</strong>
+                                                        <strong id="subtotal">$498</strong>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between mb-3">
+                                                        <span>Tax</span>
+                                                        <span id="tax">$49.80</span>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between total-amount">
+                                                        <h4>Total</h4>
+                                                        <h4 id="total">$547.80</h4>
+                                                    </div>
+                                                    <button class="btn btn-primary w-100 mt-4" onclick="showCheckout()">Proceed to Checkout</button>
+                                                    <p class="text-center small text-muted mt-2">50% deposit required to begin project</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 4: Checkout -->
+                    <div id="step-checkout" class="onboarding-step" style="display: none;">
+                        <div class="card shadow">
+                            <div class="card-body p-5">
+                                <h3 class="text-center mb-4">Complete Your Purchase</h3>
+                                
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h5>Order Summary</h5>
+                                        <div id="checkout-summary">
+                                            <!-- JS will populate this -->
                                         </div>
                                         <hr>
-                                        <div class="d-flex justify-content-between mb-2">
-                                            <strong>Subtotal</strong>
-                                            <strong id="subtotal">$498</strong>
+                                        <div class="d-flex justify-content-between">
+                                            <strong>Total:</strong>
+                                            <strong id="checkout-total">$547.80</strong>
                                         </div>
-                                        <div class="d-flex justify-content-between mb-3">
-                                            <span>Tax</span>
-                                            <span id="tax">$49.80</span>
+                                        <div class="d-flex justify-content-between">
+                                            <span>Deposit (50%):</span>
+                                            <span id="checkout-deposit">$273.90</span>
                                         </div>
-                                        <div class="d-flex justify-content-between total-amount">
-                                            <h4>Total</h4>
-                                            <h4 id="total">$547.80</h4>
-                                        </div>
-                                        <button class="btn btn-primary w-100 mt-4" data-bs-toggle="modal" data-bs-target="#checkoutModal">Proceed to Checkout</button>
-                                        <p class="text-center small text-muted mt-2">50% deposit required to begin project</p>
                                     </div>
+                                    
+                                    <div class="col-md-6">
+                                        <h5>Payment Information</h5>
+                                        <div class="mb-3">
+                                            <label class="form-label">Email Address</label>
+                                            <input type="email" class="form-control" placeholder="your@email.com">
+                                        </div>
+                                        
+                                        <div class="mb-3">
+                                            <label class="form-label">Card Information</label>
+                                            <div class="input-group mb-2">
+                                                <input type="text" class="form-control" placeholder="Card number">
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <input type="text" class="form-control" placeholder="MM/YY">
+                                                </div>
+                                                <div class="col-6">
+                                                    <input type="text" class="form-control" placeholder="CVV">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mb-3">
+                                            <label class="form-label">Name on Card</label>
+                                            <input type="text" class="form-control" placeholder="Full name">
+                                        </div>
+                                        
+                                        <div class="form-check mb-3">
+                                            <input class="form-check-input" type="checkbox" id="termsCheck">
+                                            <label class="form-check-label" for="termsCheck">I agree to the terms and conditions</label>
+                                        </div>
+                                        
+                                        <button class="btn btn-primary w-100" onclick="completeOnboarding()">Pay Deposit</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 5: Completion -->
+                    <div id="step-complete" class="onboarding-step" style="display: none;">
+                        <div class="card shadow">
+                            <div class="card-body p-5 text-center">
+                                <div class="mb-4">
+                                    <i class="fas fa-check-circle text-success" style="font-size: 4rem;"></i>
+                                </div>
+                                <h3 class="text-center mb-3">Thank You for Your Purchase!</h3>
+                                <p class="text-center text-muted mb-4">Your project has been successfully created and our design team has been notified.</p>
+                                
+                                <div class="row text-start mb-4">
+                                    <div class="col-md-6">
+                                        <h5>Next Steps</h5>
+                                        <ul>
+                                            <li>You will receive a confirmation email shortly</li>
+                                            <li>Our lead designer will contact you within 24 hours</li>
+                                            <li>Access your client portal to track progress</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5>Project Details</h5>
+                                        <p><strong>Project ID:</strong> DF-2023-089</p>
+                                        <p><strong>Designer:</strong> Sarah Johnson (Lead Designer)</p>
+                                        <p><strong>Timeline:</strong> 2-3 weeks for initial concepts</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-grid gap-2 d-md-block">
+                                    <button class="btn btn-primary me-md-2" onclick="showSection('portal')">Go to Client Portal</button>
+                                    <button class="btn btn-outline-secondary" onclick="showSection('home')">Return to Homepage</button>
                                 </div>
                             </div>
                         </div>
@@ -345,436 +825,686 @@
         </div>
     </section>
 
-    <!-- Features Section -->
-    <section id="features" class="py-5">
-        <div class="container">
-            <h2 class="text-center section-title">How AI Enhances Your Design Experience</h2>
-            <p class="text-center lead mb-5">Our technology works behind the scenes to deliver better results faster</p>
-            
+    <!-- Client Portal Section -->
+    <section id="portal" class="page-section">
+        <div class="container py-5">
             <div class="row">
-                <div class="col-md-6 col-lg-4 mb-4">
-                    <div class="text-center">
-                        <div class="feature-icon">
-                            <i class="fas fa-robot"></i>
-                        </div>
-                        <h4>AI-Powered Style Analysis</h4>
-                        <p>Our system analyzes your inspiration images to identify your preferred color palettes, furniture styles, and design patterns.</p>
-                    </div>
-                </div>
-                
-                <div class="col-md-6 col-lg-4 mb-4">
-                    <div class="text-center">
-                        <div class="feature-icon">
-                            <i class="fas fa-bolt"></i>
-                        </div>
-                        <h4>Instant Proposal Generation</h4>
-                        <p>Within minutes of your questionnaire submission, we create a customized design proposal presentation.</p>
-                    </div>
-                </div>
-                
-                <div class="col-md-6 col-lg-4 mb-4">
-                    <div class="text-center">
-                        <div class="feature-icon">
-                            <i class="fas fa-chart-line"></i>
-                        </div>
-                        <h4>Continuous Learning</h4>
-                        <p>Our AI learns from each project, constantly improving its recommendations and understanding of design preferences.</p>
-                    </div>
-                </div>
-                
-                <div class="col-md-6 col-lg-4 mb-4">
-                    <div class="text-center">
-                        <div class="feature-icon">
-                            <i class="fas fa-camera"></i>
-                        </div>
-                        <h4>Image Recognition</h4>
-                        <p>Upload photos of your space, and our system automatically identifies dimensions, architectural features, and challenges.</p>
-                    </div>
-                </div>
-                
-                <div class="col-md-6 col-lg-4 mb-4">
-                    <div class="text-center">
-                        <div class="feature-icon">
-                            <i class="fas fa-palette"></i>
-                        </div>
-                        <h4>Smart Mood Boards</h4>
-                        <p>AI suggests complementary colors, textures, and furnishings based on your initial preferences.</p>
-                    </div>
-                </div>
-                
-                <div class="col-md-6 col-lg-4 mb-4">
-                    <div class="text-center">
-                        <div class="feature-icon">
-                            <i class="fas fa-clock"></i>
-                        </div>
-                        <h4>Time Estimation</h4>
-                        <p>Get accurate project timelines based on your scope, delivered through predictive analysis.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Onboarding Form Section -->
-    <section id="onboarding" class="py-5 bg-light">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <div class="card shadow">
-                        <div class="card-body p-5">
-                            <h2 class="text-center mb-4">Start Your Design Journey</h2>
-                            <p class="text-center text-muted mb-4">Complete this brief questionnaire to help us understand your project needs</p>
-                            
-                            <form id="onboarding-form">
-                                <div class="mb-4">
-                                    <label for="projectType" class="form-label">Project Type *</label>
-                                    <select class="form-select" id="projectType" required>
-                                        <option value="">Select one</option>
-                                        <option value="residential">Residential</option>
-                                        <option value="commercial">Commercial</option>
-                                        <option value="hospitality">Hospitality</option>
-                                        <option value="other">Other</option>
-                                    </select>
-                                </div>
-                                
-                                <div class="mb-4">
-                                    <label for="roomType" class="form-label">Room Type(s) *</label>
-                                    <select class="form-select" id="roomType" required>
-                                        <option value="">Select one or multiple</option>
-                                        <option value="living">Living Room</option>
-                                        <option value="bedroom">Bedroom</option>
-                                        <option value="kitchen">Kitchen</option>
-                                        <option value="bathroom">Bathroom</option>
-                                        <option value="office">Home Office</option>
-                                        <option value="outdoor">Outdoor Space</option>
-                                    </select>
-                                </div>
-                                
-                                <div class="mb-4">
-                                    <label for="budget" class="form-label">Project Budget (excluding furniture) *</label>
-                                    <select class="form-select" id="budget" required>
-                                        <option value="">Select range</option>
-                                        <option value="1000">Under $1,000</option>
-                                        <option value="3000">$1,000 - $3,000</option>
-                                        <option value="5000">$3,000 - $5,000</option>
-                                        <option value="10000">$5,000 - $10,000</option>
-                                        <option value="10000+">$10,000+</option>
-                                    </select>
-                                </div>
-                                
-                                <div class="mb-4">
-                                    <label for="style" class="form-label">Preferred Style *</label>
-                                    <select class="form-select" id="style" required>
-                                        <option value="">Select one or multiple</option>
-                                        <option value="modern">Modern</option>
-                                        <option value="minimalist">Minimalist</option>
-                                        <option value="scandinavian">Scandinavian</option>
-                                        <option value="industrial">Industrial</option>
-                                        <option value="bohemian">Bohemian</option>
-                                        <option value="coastal">Coastal</option>
-                                        <option value="traditional">Traditional</option>
-                                        <option value="transitional">Transitional</option>
-                                    </select>
-                                </div>
-                                
-                                <div class="mb-4">
-                                    <label for="timeline" class="form-label">Desired Timeline *</label>
-                                    <select class="form-select" id="timeline" required>
-                                        <option value="">Select one</option>
-                                        <option value="urgent">ASAP (1-2 weeks)</option>
-                                        <option value="quick">Quick (2-4 weeks)</option>
-                                        <option value="standard">Standard (1-2 months)</option>
-                                        <option value="flexible">Flexible (3+ months)</option>
-                                    </select>
-                                </div>
-                                
-                                <div class="mb-4">
-                                    <label for="inspiration" class="form-label">Pinterest Board URL or Inspiration Images</label>
-                                    <input type="url" class="form-control" id="inspiration" placeholder="https://pinterest.com/yourboard">
-                                </div>
-                                
-                                <div class="mb-4">
-                                    <label for="message" class="form-label">Additional Details</label>
-                                    <textarea class="form-control" id="message" rows="4" placeholder="Tell us about your vision, needs, and any specific requirements..."></textarea>
-                                </div>
-                                
-                                <div class="mb-4">
-                                    <label class="form-label">How did you hear about us?</label>
-                                    <div class="form-check">
-                                        <input class="form-check-input" type="radio" name="source" id="sourcePinterest" value="pinterest">
-                                        <label class="form-check-label" for="sourcePinterest">Pinterest</label>
-                                    </div>
-                                    <div class="form-check">
-                                        <input class="form-check-input" type="radio" name="source" id="sourceInstagram" value="instagram">
-                                        <label class="form-check-label" for="sourceInstagram">Instagram</label>
-                                    </div>
-                                    <div class="form-check">
-                                        <input class="form-check-input" type="radio" name="source" id="sourceFacebook" value="facebook">
-                                        <label class="form-check-label" for="sourceFacebook">Facebook</label>
-                                    </div>
-                                    <div class="form-check">
-                                        <input class="form-check-input" type="radio" name="source" id="sourceFriend" value="friend">
-                                        <label class="form-check-label" for="sourceFriend">Friend Referral</label>
-                                    </div>
-                                    <div class="form-check">
-                                        <input class="form-check-input" type="radio" name="source" id="sourceOther" value="other">
-                                        <label class="form-check-label" for="sourceOther">Other</label>
-                                    </div>
-                                </div>
-                                
-                                <div class="d-grid">
-                                    <button type="submit" class="btn btn-accent btn-lg">Submit & Generate Your Proposal</button>
-                                </div>
-                                <p class="text-center text-muted mt-3">After submission, our AI will analyze your inputs and create a personalized proposal</p>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FAQ Section -->
-    <section id="faq" class="py-5">
-        <div class="container">
-            <h2 class="text-center section-title">Frequently Asked Questions</h2>
-            <p class="text-center lead mb-5">Everything you need to know about our process</p>
-            
-            <div class="row justify-content-center">
-                <div class="col-lg-10">
-                    <div class="accordion" id="faqAccordion">
-                        <div class="accordion-item">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
-                                    How does the AI help with the design process?
-                                </button>
-                            </h2>
-                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    Our AI analyzes your inspiration images, questionnaire responses, and space photos to identify your style preferences, recommend color palettes, suggest furniture layouts, and generate personalized mood boards. This allows our human designers to focus on creative solutions rather than administrative tasks.
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="accordion-item">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
-                                    How long does it take to get my proposal?
-                                </button>
-                            </h2>
-                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    Typically, our system generates a preliminary proposal within 15-30 minutes after you complete the questionnaire. You'll receive an email with a link to your personalized presentation, which includes style analysis, mood boards, and package options.
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="accordion-item">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
-                                    Can I make changes after I submit my questionnaire?
-                                </button>
-                            </h2>
-                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    Absolutely! The proposal we generate is just a starting point. Once you're assigned a designer, you'll have a kickoff call to review everything and make any adjustments before the design work begins.
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="accordion-item">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
-                                    What if I don't have inspiration images or a clear style?
-                                </button>
-                            </h2>
-                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    No problem! Our questionnaire includes style identification questions that help our AI understand your preferences even if you're not sure how to articulate them. We can also guide you through the process of discovering your style.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-4 mb-4">
-                    <h4>DesignForge AI</h4>
-                    <p>Transforming interior design through AI-powered workflows and personalized experiences.</p>
-                    <div class="social-icons">
-                        <a href="#" class="text-light me-3"><i class="fab fa-instagram"></i></a>
-                        <a href="#" class="text-light me-3"><i class="fab fa-pinterest"></i></a>
-                        <a href="#" class="text-light me-3"><i class="fab fa-facebook"></i></a>
-                        <a href="#" class="text-light"><i class="fab fa-linkedin"></i></a>
-                    </div>
-                </div>
-                
-                <div class="col-lg-2 col-md-4 mb-4">
-                    <h5>Quick Links</h5>
-                    <ul class="list-unstyled">
-                        <li><a href="#process" class="text-light text-decoration-none">Process</a></li>
-                        <li><a href="#scope-builder" class="text-light text-decoration-none">Pricing</a></li>
-                        <li><a href="#features" class="text-light text-decoration-none">Features</a></li>
-                        <li><a href="#faq" class="text-light text-decoration-none">FAQ</a></li>
-                    </ul>
-                </div>
-                
-                <div class="col-lg-3 col-md-4 mb-4">
-                    <h5>Services</h5>
-                    <ul class="list-unstyled">
-                        <li><a href="#" class="text-light text-decoration-none">Residential Design</a></li>
-                        <li><a href="#" class="text-light text-decoration-none">Commercial Spaces</a></li>
-                        <li><a href="#" class="text-light text-decoration-none">Renovation Planning</a></li>
-                        <li><a href="#" class="text-light text-decoration-none">Furniture Sourcing</a></li>
-                    </ul>
-                </div>
-                
-                <div class="col-lg-3 col-md-4 mb-4">
-                    <h5>Contact Us</h5>
-                    <ul class="list-unstyled">
-                        <li><i class="fas fa-envelope me-2"></i> hello@designforge.com</li>
-                        <li><i class="fas fa-phone me-2"></i> (555) 123-4567</li>
-                        <li><i class="fas fa-map-marker-alt me-2"></i> New York, NY</li>
-                    </ul>
+                <div class="col-lg-12">
+                    <h2 class="section-title">Client Portal</h2>
+                    <p class="lead">Welcome back! Here you can track your project progress, review designs, and communicate with our team.</p>
                 </div>
             </div>
             
-            <hr class="bg-light">
-            
-            <div class="text-center py-3">
-                <p class="mb-0">&copy; 2023 DesignForge AI. All rights reserved.</p>
+            <div class="portal-nav">
+                <ul class="nav nav-pills" id="portalTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="dashboard-tab" data-bs-toggle="pill" data-bs-target="#dashboard" type="button" role="tab">Dashboard</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="designs-tab" data-bs-toggle="pill" data-bs-target="#designs" type="button" role="tab">Designs</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="messages-tab" data-bs-toggle="pill" data-bs-target="#messages" type="button" role="tab">Messages</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="files-tab" data-bs-toggle="pill" data-bs-target="#files" type="button" role="tab">Files</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="payments-tab" data-bs-toggle="pill" data-bs-target="#payments" type="button" role="tab">Payments</button>
+                    </li>
+                </ul>
             </div>
-        </div>
-    </footer>
-
-    <!-- Checkout Modal -->
-    <div class="modal fade" id="checkoutModal" tabindex="-1">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Checkout</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
+            
+            <div class="tab-content" id="portalTabsContent">
+                <!-- Dashboard Tab -->
+                <div class="tab-pane fade show active" id="dashboard" role="tabpanel">
                     <div class="row">
-                        <div class="col-md-6">
-                            <h6>Order Summary</h6>
-                            <div id="checkout-summary">
-                                <!-- JS will populate this -->
-                            </div>
-                            <hr>
-                            <div class="d-flex justify-content-between">
-                                <strong>Total:</strong>
-                                <strong id="checkout-total">$547.80</strong>
-                            </div>
-                            <div class="d-flex justify-content-between">
-                                <span>Deposit (50%):</span>
-                                <span id="checkout-deposit">$273.90</span>
-                            </div>
-                        </div>
-                        
-                        <div class="col-md-6">
-                            <h6>Payment Information</h6>
-                            <div class="mb-3">
-                                <label class="form-label">Email Address</label>
-                                <input type="email" class="form-control" placeholder="your@email.com">
-                            </div>
-                            
-                            <div class="mb-3">
-                                <label class="form-label">Card Information</label>
-                                <div class="input-group">
-                                    <input type="text" class="form-control" placeholder="Card number">
-                                    <input type="text" class="form-control" placeholder="MM/YY">
-                                    <input type="text" class="form-control" placeholder="CVV">
+                        <div class="col-md-8">
+                            <div class="client-portal">
+                                <h4>Project Progress</h4>
+                                <div class="progress mt-4 mb-4" style="height: 20px;">
+                                    <div class="progress-bar" role="progressbar" style="width: 35%;" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100">35% Complete</div>
+                                </div>
+                                
+                                <div class="project-status">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h5>Initial Consultation</h5>
+                                        <span class="status-badge status-complete">Completed</span>
+                                    </div>
+                                    <p class="mb-0">Completed on October 12, 2023</p>
+                                </div>
+                                
+                                <div class="project-status">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h5>Concept Development</h5>
+                                        <span class="status-badge status-design">In Progress</span>
+                                    </div>
+                                    <p class="mb-0">Estimated completion: October 25, 2023</p>
+                                </div>
+                                
+                                <div class="project-status">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h5>Design Presentation</h5>
+                                        <span class="status-badge status-planning">Not Started</span>
+                                    </div>
+                                    <p class="mb-0">Scheduled for October 26, 2023</p>
+                                </div>
+                                
+                                <div class="project-status">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h5>Implementation</h5>
+                                        <span class="status-badge status-planning">Not Started</span>
+                                    </div>
+                                    <p class="mb-0">Scheduled for November 5, 2023</p>
                                 </div>
                             </div>
                             
-                            <div class="mb-3">
-                                <label class="form-label">Name on Card</label>
-                                <input type="text" class="form-control" placeholder="Full name">
+                            <div class="client-portal">
+                                <h4>Recent Activity</h4>
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item">
+                                        <div class="d-flex justify-content-between">
+                                            <span>Questionnaire submitted</span>
+                                            <small class="text-muted">Oct 10, 2023</small>
+                                        </div>
+                                    </li>
+                                    <li class="list-group-item">
+                                        <div class="d-flex justify-content-between">
+                                            <span>Project proposal approved</span>
+                                            <small class="text-muted">Oct 11, 2023</small>
+                                        </div>
+                                    </li>
+                                    <li class="list-group-item">
+                                        <div class="d-flex justify-content-between">
+                                            <span>Deposit payment received</span>
+                                            <small class="text-muted">Oct 11, 2023</small>
+                                        </div>
+                                    </li>
+                                    <li class="list-group-item">
+                                        <div class="d-flex justify-content-between">
+                                            <span>Initial consultation completed</span>
+                                            <small class="text-muted">Oct 12, 2023</small>
+                                        </div>
+                                    </li>
+                                    <li class="list-group-item">
+                                        <div class="d-flex justify-content-between">
+                                            <span>Design concept in progress</span>
+                                            <small class="text-muted">Oct 15, 2023</small>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="client-portal">
+                                <h4>Project Team</h4>
+                                <div class="d-flex align-items-center mt-4">
+                                    <div class="flex-shrink-0">
+                                        <img src="https://ui-avatars.com/api/?name=Sarah+Johnson&background=4a6fa5&color=fff" class="rounded-circle" width="50" height="50">
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h6 class="mb-0">Sarah Johnson</h6>
+                                        <p class="text-muted mb-0">Lead Designer</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-flex align-items-center mt-3">
+                                    <div class="flex-shrink-0">
+                                        <img src="https://ui-avatars.com/api/?name=Michael+Chen&background=e67e22&color=fff" class="rounded-circle" width="50" height="50">
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h6 class="mb-0">Michael Chen</h6>
+                                        <p class="text-muted mb-0">3D Visualizer</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-flex align-items-center mt-3">
+                                    <div class="flex-shrink-0">
+                                        <img src="https://ui-avatars.com/api/?name=Emma+Wilson&background=28a745&color=fff" class="rounded-circle" width="50" height="50">
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h6 class="mb-0">Emma Wilson</h6>
+                                        <p class="text-muted mb-0">Project Coordinator</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-4">
+                                    <button class="btn btn-outline-primary w-100">
+                                        <i class="fas fa-envelope me-2"></i> Message Team
+                                    </button>
+                                </div>
                             </div>
                             
-                            <div class="form-check mb-3">
-                                <input class="form-check-input" type="checkbox" id="termsCheck">
-                                <label class="form-check-label" for="termsCheck">I agree to the terms and conditions</label>
+                            <div class="client-portal mt-4">
+                                <h4>Upcoming Milestones</h4>
+                                <div class="mt-3">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="flex-shrink-0">
+                                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                                <i class="fas fa-palette"></i>
+                                            </div>
+                                        </div>
+                                        <div class="flex-grow-1 ms-3">
+                                            <h6 class="mb-0">Concept Presentation</h6>
+                                            <small class="text-muted">October 25, 2023</small>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="flex-shrink-0">
+                                            <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                                <i class="fas fa-check"></i>
+                                            </div>
+                                        </div>
+                                        <div class="flex-grow-1 ms-3">
+                                            <h6 class="mb-0">Design Finalization</h6>
+                                            <small class="text-muted">November 1, 2023</small>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="d-flex align-items-center">
+                                        <div class="flex-shrink-0">
+                                            <div class="bg-warning text-dark rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                                <i class="fas fa-truck"></i>
+                                            </div>
+                                        </div>
+                                        <div class="flex-grow-1 ms-3">
+                                            <h6 class="mb-0">Procurement Starts</h6>
+                                            <small class="text-muted">November 5, 2023</small>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
-                            
-                            <button class="btn btn-primary w-100">Pay Deposit</button>
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Pricing calculator functionality
-            const checkboxes = document.querySelectorAll('.service-checkbox');
-            const subtotalElement = document.getElementById('subtotal');
-            const taxElement = document.getElementById('tax');
-            const totalElement = document.getElementById('total');
-            const serviceList = document.getElementById('service-list');
-            
-            // Update pricing when checkboxes change
-            checkboxes.forEach(checkbox => {
-                checkbox.addEventListener('change', updatePricing);
-            });
-            
-            function updatePricing() {
-                let subtotal = 0;
-                let newServiceList = '';
                 
-                checkboxes.forEach(checkbox => {
-                    if (checkbox.checked) {
-                        const price = parseInt(checkbox.dataset.price);
-                        subtotal += price;
+                <!-- Designs Tab -->
+                <div class="tab-pane fade" id="designs" role="tabpanel">
+                    <div class="client-portal">
+                        <h4>Your Design Concepts</h4>
+                        <p class="text-muted">Review and provide feedback on the design concepts presented by our team</p>
                         
-                        const label = checkbox.nextElementSibling.textContent;
-                        newServiceList += `
-                            <div class="d-flex justify-content-between mb-2">
-                                <span>${label}</span>
-                                <span>$${price}</span>
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <div class="design-card">
+                                    <div class="design-img" style="background-image: url('https://images.unsplash.com/photo-1524758631624-e2822e304c36?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80');"></div>
+                                    <div class="card-body">
+                                        <h5>Concept A: Modern Minimalist</h5>
+                                        <p>Clean lines, neutral palette with orange accents, functional furniture</p>
+                                        <div class="design-actions">
+                                            <button class="btn btn-sm btn-outline-primary"><i class="fas fa-thumbs-up me-1"></i> Approve</button>
+                                            <button class="btn btn-sm btn-outline-secondary"><i class="fas fa-comment me-1"></i> Comment</button>
+                                            <button class="btn btn-sm btn-outline-info"><i class="fas fa-download me-1"></i> Download</button>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
-                        `;
+                            
+                            <div class="col-md-6">
+                                <div class="design-card">
+                                    <div class="design-img" style="background-image: url('https://images.unsplash.com/photo-1505691938895-1758d7feb511?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80');"></div>
+                                    <div class="card-body">
+                                        <h5>Concept B: Warm Contemporary</h5>
+                                        <p>Warmer tones, textured fabrics, organic shapes, comfortable elegance</p>
+                                        <div class="design-actions">
+                                            <button class="btn btn-sm btn-outline-primary"><i class="fas fa-thumbs-up me-1"></i> Approve</button>
+                                            <button class="btn btn-sm btn-outline-secondary"><i class="fas fa-comment me-1"></i> Comment</button>
+                                            <button class="btn btn-sm btn-outline-info"><i class="fas fa-download me-1"></i> Download</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <h5>Provide Feedback</h5>
+                            <textarea class="form-control" rows="4" placeholder="What do you like about these concepts? What would you like to change?"></textarea>
+                            <div class="mt-2">
+                                <button class="btn btn-primary">Submit Feedback</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Messages Tab -->
+                <div class="tab-pane fade" id="messages" role="tabpanel">
+                    <div class="client-portal">
+                        <h4>Messages</h4>
+                        <p class="text-muted">Communicate with your design team directly through this portal</p>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-4">
+                                <div class="list-group">
+                                    <a href="#" class="list-group-item list-group-item-action active">
+                                        <div class="d-flex w-100 justify-content-between">
+                                            <h6 class="mb-1">Sarah Johnson</h6>
+                                            <small>Today</small>
+                                        </div>
+                                        <p class="mb-1">Hi there! I wanted to share some initial ideas...</p>
+                                    </a>
+                                    <a href="#" class="list-group-item list-group-item-action">
+                                        <div class="d-flex w-100 justify-content-between">
+                                            <h6 class="mb-1">Michael Chen</h6>
+                                            <small>Yesterday</small>
+                                        </div>
+                                        <p class="mb-1">I've started working on the 3D renders...</p>
+                                    </a>
+                                    <a href="#" class="list-group-item list-group-item-action">
+                                        <div class="d-flex w-100 justify-content-between">
+                                            <h6 class="mb-1">Emma Wilson</h6>
+                                            <small>Oct 15</small>
+                                        </div>
+                                        <p class="mb-1">Just checking in to see if you had any questions...</p>
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-8">
+                                <div class="message-thread">
+                                    <div class="message received">
+                                        <div class="message-header">
+                                            <strong>Sarah Johnson</strong> <span class="text-muted ms-2">Today at 10:30 AM</span>
+                                        </div>
+                                        <div class="message-body">
+                                            <p>Hi there! I wanted to share some initial ideas for your living room based on our conversation and your Pinterest board. I'm thinking of a modern minimalist approach with warm wood tones and a pop of color in the accessories.</p>
+                                            <p>What are your thoughts on this direction?</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="message sent">
+                                        <div class="message-header">
+                                            <strong>You</strong> <span class="text-muted ms-2">Today at 11:15 AM</span>
+                                        </div>
+                                        <div class="message-body">
+                                            <p>Hi Sarah, I love the minimalist idea but would prefer cooler tones rather than warm woods. Maybe more of a Scandinavian feel with light oak and white?</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="message received">
+                                        <div class="message-header">
+                                            <strong>Sarah Johnson</strong> <span class="text-muted ms-2">Today at 11:45 AM</span>
+                                        </div>
+                                        <div class="message-body">
+                                            <p>Great feedback! Yes, I can definitely pivot to a Scandinavian aesthetic. Light oak and white would look beautiful in your space. I'll adjust the concepts accordingly.</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="message-input mt-4">
+                                        <textarea class="form-control" rows="3" placeholder="Type your message here..."></textarea>
+                                        <div class="mt-2">
+                                            <button class="btn btn-primary">Send Message</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Files Tab -->
+                <div class="tab-pane fade" id="files" role="tabpanel">
+                    <div class="client-portal">
+                        <h4>Project Files</h4>
+                        <p class="text-muted">All your project documents, designs, and resources in one place</p>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <h5>Design Documents</h5>
+                                <div class="list-group list-group-flush">
+                                    <a href="#" class="list-group-item list-group-item-action">
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas fa-file-pdf text-danger me-3" style="font-size: 1.5rem;"></i>
+                                            <div class="flex-grow-1">
+                                                <h6 class="mb-0">Initial Design Concept.pdf</h6>
+                                                <small class="text-muted">Added October 15, 2023</small>
+                                            </div>
+                                            <i class="fas fa-download text-muted"></i>
+                                        </div>
+                                    </a>
+                                    
+                                    <a href="#" class="list-group-item list-group-item-action">
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas fa-file-image text-primary me-3" style="font-size: 1.5rem;"></i>
+                                            <div class="flex-grow-1">
+                                                <h6 class="mb-0">Color Palette Scheme.png</h6>
+                                                <small class="text-muted">Added October 16, 2023</small>
+                                            </div>
+                                            <i class="fas fa-download text-muted"></i>
+                                        </div>
+                                    </a>
+                                    
+                                    <a href="#" class="list-group-item list-group-item-action">
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas fa-file-alt me-3" style="font-size: 1.5rem;"></i>
+                                            <div class="flex-grow-1">
+                                                <h6 class="mb-0">Furniture Specification Sheet.docx</h6>
+                                                <small class="text-muted">Added October 17, 2023</small>
+                                            </div>
+                                            <i class="fas fa-download text-muted"></i>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <h5>Floor Plans & Layouts</h5>
+                                <div class="list-group list-group-flush">
+                                    <a href="#" class="list-group-item list-group-item-action">
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas fa-layer-group text-success me-3" style="font-size: 1.5rem;"></i>
+                                            <div class="flex-grow-1">
+                                                <h6 class="mb-0">Living Room Layout.dwg</h6>
+                                                <small class="text-muted">Added October 14, 2023</small>
+                                            </div>
+                                            <i class="fas fa-download text-muted"></i>
+                                        </div>
+                                    </a>
+                                    
+                                    <a href="#" class="list-group-item list-group-item-action">
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas fa-ruler-combined text-warning me-3" style="font-size: 1.5rem;"></i>
+                                            <div class="flex-grow-1">
+                                                <h6 class="mb-0">Room Measurements.pdf</h6>
+                                                <small class="text-muted">Added October 13, 2023</small>
+                                            </div>
+                                            <i class="fas fa-download text-muted"></i>
+                                        </div>
+                                    </a>
+                                    
+                                    <a href="#" class="list-group-item list-group-item-action">
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas fa-video text-info me-3" style="font-size: 1.5rem;"></i>
+                                            <div class="flex-grow-1">
+                                                <h6 class="mb-0">3D Walkthrough.mp4</h6>
+                                                <small class="text-muted">Added October 18, 2023</small>
+                                            </div>
+                                            <i class="fas fa-download text-muted"></i>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <h5>Upload Files</h5>
+                            <div class="border rounded p-4 text-center">
+                                                <i class="fas fa-cloud-upload-alt display-4 text-muted mb-3"></i>
+                                                <p>Drag and drop files here or click to browse</p>
+                                                <button class="btn btn-outline-primary">Select Files</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                
+                                <!-- Payments Tab -->
+                                <div class="tab-pane fade" id="payments" role="tabpanel">
+                                    <div class="client-portal">
+                                        <h4>Payment History</h4>
+                                        <p class="text-muted">View your invoice history and make payments</p>
+                                        
+                                        <div class="table-responsive mt-4">
+                                            <table class="table">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Date</th>
+                                                        <th>Description</th>
+                                                        <th>Amount</th>
+                                                        <th>Status</th>
+                                                        <th>Actions</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>Oct 11, 2023</td>
+                                                        <td>Project Deposit</td>
+                                                        <td>$273.90</td>
+                                                        <td><span class="badge bg-success">Paid</span></td>
+                                                        <td><a href="#">View Invoice</a></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Nov 1, 2023</td>
+                                                        <td>Design Phase Payment</td>
+                                                        <td>$547.80</td>
+                                                        <td><span class="badge bg-warning">Pending</span></td>
+                                                        <td><a href="#">Pay Now</a></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Dec 1, 2023</td>
+                                                        <td>Final Payment</td>
+                                                        <td>$273.90</td>
+                                                        <td><span class="badge bg-secondary">Upcoming</span></td>
+                                                        <td><a href="#">View Estimate</a></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        
+                                        <div class="mt-4">
+                                            <h5>Payment Method</h5>
+                                            <div class="card">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div>
+                                                            <i class="fab fa-cc-visa fa-2x me-3"></i>
+                                                            <span>Visa ending in 7654</span>
+                                                            <p class="text-muted mb-0">Expires 05/2025</p>
+                                                        </div>
+                                                        <button class="btn btn-outline-primary">Change Payment Method</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Footer -->
+                <footer>
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-4 mb-4">
+                                <h4>DesignForge AI</h4>
+                                <p>Transforming interior design through AI-powered workflows and personalized experiences.</p>
+                                <div class="social-icons">
+                                    <a href="#" class="text-light me-3"><i class="fab fa-instagram"></i></a>
+                                    <a href="#" class="text-light me-3"><i class="fab fa-pinterest"></i></a>
+                                    <a href="#" class="text-light me-3"><i class="fab fa-facebook"></i></a>
+                                    <a href="#" class="text-light"><i class="fab fa-linkedin"></i></a>
+                                </div>
+                            </div>
+                            
+                            <div class="col-lg-2 col-md-4 mb-4">
+                                <h5>Quick Links</h5>
+                                <ul class="list-unstyled">
+                                    <li><a href="#" onclick="showSection('home')" class="text-light text-decoration-none">Home</a></li>
+                                    <li><a href="#" onclick="showSection('process')" class="text-light text-decoration-none">Process</a></li>
+                                    <li><a href="#" onclick="showSection('onboarding')" class="text-light text-decoration-none">Get Started</a></li>
+                                    <li><a href="#" onclick="showSection('portal')" class="text-light text-decoration-none">Client Portal</a></li>
+                                </ul>
+                            </div>
+                            
+                            <div class="col-lg-3 col-md-4 mb-4">
+                                <h5>Services</h5>
+                                <ul class="list-unstyled">
+                                    <li><a href="#" class="text-light text-decoration-none">Residential Design</a></li>
+                                    <li><a href="#" class="text-light text-decoration-none">Commercial Spaces</a></li>
+                                    <li><a href="#" class="text-light text-decoration-none">Renovation Planning</a></li>
+                                    <li><a href="#" class="text-light text-decoration-none">Furniture Sourcing</a></li>
+                                </ul>
+                            </div>
+                            
+                            <div class="col-lg-3 col-md-4 mb-4">
+                                <h5>Contact Us</h5>
+                                <ul class="list-unstyled">
+                                    <li><i class="fas fa-envelope me-2"></i> hello@designforge.com</li>
+                                    <li><i class="fas fa-phone me-2"></i> (555) 123-4567</li>
+                                    <li><i class="fas fa-map-marker-alt me-2"></i> New York, NY</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <hr class="bg-light">
+                        
+                        <div class="text-center py-3">
+                            <p class="mb-0">&copy; 2023 DesignForge AI. All rights reserved.</p>
+                        </div>
+                    </div>
+                </footer>
+
+                <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+                <script>
+                    // Navigation functions
+                    function showSection(sectionId) {
+                        // Hide all sections
+                        document.querySelectorAll('.page-section').forEach(section => {
+                            section.classList.remove('active-section');
+                        });
+                        
+                        // Show the selected section
+                        document.getElementById(sectionId).classList.add('active-section');
+                        
+                        // Scroll to top
+                        window.scrollTo(0, 0);
                     }
-                });
-                
-                const tax = subtotal * 0.1; // 10% tax
-                const total = subtotal + tax;
-                
-                subtotalElement.textContent = `$${subtotal}`;
-                taxElement.textContent = `$${tax.toFixed(2)}`;
-                totalElement.textContent = `$${total.toFixed(2)}`;
-                serviceList.innerHTML = newServiceList;
-                
-                // Update checkout modal
-                updateCheckoutModal(subtotal, tax, total, newServiceList);
-            }
-            
-            function updateCheckoutModal(subtotal, tax, total, servicesHtml) {
-                document.getElementById('checkout-summary').innerHTML = servicesHtml;
-                document.getElementById('checkout-total').textContent = `$${total.toFixed(2)}`;
-                document.getElementById('checkout-deposit').textContent = `$${(total * 0.5).toFixed(2)}`;
-            }
-            
-            // Form submission
-            document.getElementById('onboarding-form').addEventListener('submit', function(e) {
-                e.preventDefault();
-                alert('Thank you for your submission! Our AI is now generating your personalized proposal. You will receive an email with your presentation shortly.');
-                // In a real implementation, this would send data to your backend/AI system
-            });
-            
-            // Initialize pricing
-            updatePricing();
-        });
-    </script>
-</body>
-</html>
+                    
+                    // Onboarding process functions
+                    let currentStep = 1;
+                    const totalSteps = 5;
+                    
+                    function updateProgressBar() {
+                        const percent = (currentStep / totalSteps) * 100;
+                        document.getElementById('onboarding-progress').style.width = `${percent}%`;
+                        document.getElementById('progress-percent').textContent = `${Math.round(percent)}%`;
+                        document.getElementById('current-step').textContent = currentStep;
+                    }
+                    
+                    function showStep(stepNumber) {
+                        document.querySelectorAll('.onboarding-step').forEach(step => {
+                            step.style.display = 'none';
+                        });
+                        document.getElementById(`step-${stepNumber}`).style.display = 'block';
+                        currentStep = stepNumber;
+                        updateProgressBar();
+                    }
+                    
+                    function processQuestionnaire() {
+                        // Validate form
+                        const form = document.getElementById('onboarding-form');
+                        if (!form.checkValidity()) {
+                            form.reportValidity();
+                            return;
+                        }
+                        
+                        // Show processing step
+                        showStep('processing');
+                        document.getElementById('loading-spinner').style.display = 'block';
+                        
+                        // Simulate AI processing
+                        setTimeout(() => {
+                            document.getElementById('loading-spinner').style.display = 'none';
+                            document.getElementById('ai-response').style.display = 'block';
+                            
+                            // Set detected style based on form selection
+                            const styleSelect = document.getElementById('style');
+                            const detectedStyle = styleSelect.options[styleSelect.selectedIndex].text;
+                            document.getElementById('detected-style').textContent = detectedStyle;
+                        }, 3000);
+                    }
+                    
+                    function showPricingBuilder() {
+                        showStep('pricing');
+                        initPricingCalculator();
+                    }
+                    
+                    function showCheckout() {
+                        showStep('checkout');
+                        updateCheckoutSummary();
+                    }
+                    
+                    function completeOnboarding() {
+                        showStep('complete');
+                    }
+                    
+                    // Pricing calculator functionality
+                    function initPricingCalculator() {
+                        const checkboxes = document.querySelectorAll('.service-checkbox');
+                        
+                        checkboxes.forEach(checkbox => {
+                            checkbox.addEventListener('change', updatePricing);
+                        });
+                        
+                        updatePricing();
+                    }
+                    
+                    function updatePricing() {
+                        let subtotal = 0;
+                        let newServiceList = '';
+                        
+                        document.querySelectorAll('.service-checkbox').forEach(checkbox => {
+                            if (checkbox.checked) {
+                                const price = parseInt(checkbox.dataset.price);
+                                subtotal += price;
+                                
+                                const label = checkbox.nextElementSibling.textContent;
+                                newServiceList += `
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>${label}</span>
+                                        <span>$${price}</span>
+                                    </div>
+                                `;
+                            }
+                        });
+                        
+                        const tax = subtotal * 0.1; // 10% tax
+                        const total = subtotal + tax;
+                        
+                        document.getElementById('subtotal').textContent = `$${subtotal}`;
+                        document.getElementById('tax').textContent = `$${tax.toFixed(2)}`;
+                        document.getElementById('total').textContent = `$${total.toFixed(2)}`;
+                        document.getElementById('service-list').innerHTML = newServiceList;
+                    }
+                    
+                    function updateCheckoutSummary() {
+                        let summaryHtml = '';
+                        let subtotal = 0;
+                        
+                        document.querySelectorAll('.service-checkbox').forEach(checkbox => {
+                            if (checkbox.checked) {
+                                const price = parseInt(checkbox.dataset.price);
+                                subtotal += price;
+                                
+                                const label = checkbox.nextElementSibling.textContent;
+                                summaryHtml += `
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>${label}</span>
+                                        <span>$${price}</span>
+                                    </div>
+                                `;
+                            }
+                        });
+                        
+                        const tax = subtotal * 0.1;
+                        const total = subtotal + tax;
+                        const deposit = total * 0.5;
+                        
+                        document.getElementById('checkout-summary').innerHTML = summaryHtml;
+                        document.getElementById('checkout-total').textContent = `$${total.toFixed(2)}`;
+                        document.getElementById('checkout-deposit').textContent = `$${deposit.toFixed(2)}`;
+                    }
+                    
+                    // Initialize the page
+                    document.addEventListener('DOMContentLoaded', function() {
+                        // Set home as active section
+                        showSection('home');
+                        
+                        // Initialize the first step of onboarding
+                        showStep('questionnaire');
+                    });
+                </script>
+            </body>
+            </html>
